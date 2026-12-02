@@ -11,16 +11,6 @@
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap nav-row">
-      <a href="#top" class="brand"><span class="mark" aria-hidden="true"></span>DexLaWAM</a>
-      <nav aria-label="Sections">
-        <a href="#rollouts">Rollouts</a>
-        <a href="#method">Method</a>
-        <a href="#results">Results</a>
-      </nav>
-    </div>
-  </header>
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
@@ -61,7 +51,7 @@
         <p>The policy learns hand–object geometry from demonstrations. At deployment it takes RGB images, robot state, and a language instruction.</p>
       </div>
       <figure class="diagram">
-        <a href="media/method.webp" aria-label="Open the full-size DexLaWAM architecture diagram"><img src="media/method.webp" alt="Current and predicted DINO features enter a joint encoder. Its interaction tokens feed the geometry readout during training and the flow action expert during control." loading="lazy" width="2200" height="1292"></a>
+        <a href="media/pipeline_v2.png" aria-label="Open the full-size DexLaWAM architecture diagram"><img src="media/pipeline_v2.png" alt="Current and predicted DINO features enter a joint encoder. Its interaction tokens feed the geometry readout during training and the flow action expert during control." loading="lazy" width="2880" height="1620"></a>
       </figure>
       <div class="steps">
         <article><h3>Predict the visual subgoal</h3><p>A latent action from the vision–language backbone conditions a world decoder. It predicts the egocentric feature grid 29 frames ahead.</p></article>
