@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142a29">
+  <meta name="description" content="DexLaWAM uses predicted visual features and hand–object geometry to coordinate two dexterous hands. Explore the policy, evaluation rollouts, and benchmark results.">
+  <title>DexLaWAM · Dexterous Manipulation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav-row">
+      <a href="#top" class="brand"><span class="mark" aria-hidden="true"></span>DexLaWAM</a>
+      <nav aria-label="Sections">
+        <a href="#rollouts">Rollouts</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <p class="eyebrow"><span class="rule"></span> Technical report <span aria-hidden="true">/</span> Dec 2026</p>
+          <h1>Dex<span>La</span>WAM</h1>
+          <p class="paper-title">Geometry-Grounded Latent World Action Model for Dexterous Manipulation</p>
+          <p class="lead">How can two robot hands anticipate where an object will be? DexLaWAM predicts future visual features and learns how objects will move relative to each hand.</p>
+          <div class="resources">
+            <a class="primary" href="https://arxiv.org/abs/2612.00916">Read paper <span aria-hidden="true">↗</span></a>
+            <a href="https://www.modelscope.cn/models/YuhengZhao/DexLaWAM">Model weights <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/jiduster/DexLaWAM">Code <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="player" id="rollouts">
+          <figcaption class="player-head"><span class="indicator"></span> Policy rollouts <span class="bench">DexJoCo · Multi-task</span></figcaption>
+          <div class="screen">
+            <video id="rollout" controls playsinline preload="none" poster="media/microwave.webp" src="media/microwave.mp4" aria-label="Microwave cook rollout" aria-describedby="cameras">
+              <a href="media/microwave.mp4">Open the microwave cook rollout</a>
+            </video>
+          </div>
+          <div class="player-foot"><strong id="task-name" aria-live="polite">Microwave cook</strong><span>Successful episode</span></div>
+        </figure>
+      </div>
+      <div class="wrap filmstrip" role="group" aria-label="Select a rollout">
+        <a href="media/microwave.mp4" aria-current="true"><img src="media/microwave.webp" alt=""><span>Microwave cook</span></a>
+        <a href="media/hanoi.mp4"><img src="media/hanoi.webp" alt=""><span>Hanoi</span></a>
+        <a href="media/photograph.mp4"><img src="media/photograph.webp" alt=""><span>Photograph</span></a>
+        <a href="media/assembly.mp4"><img src="media/assembly.webp" alt=""><span>Assembly</span></a>
+        <a href="media/ipad.mp4"><img src="media/ipad.webp" alt=""><span>Unlock iPad</span></a>
+      </div>
+      <p class="wrap camera-note" id="cameras">One multi-task policy controls both hands in all five videos. The large panel shows the egocentric view. The right panels show the left wrist above the right wrist.</p>
+    </section>
+
+    <section class="wrap section method" id="method">
+      <div class="section-intro">
+        <h2>Method</h2>
+        <p>The policy learns hand–object geometry from demonstrations. At deployment it takes RGB images, robot state, and a language instruction.</p>
+      </div>
+      <figure class="diagram">
+        <a href="media/method.webp" aria-label="Open the full-size DexLaWAM architecture diagram"><img src="media/method.webp" alt="Current and predicted DINO features enter a joint encoder. Its interaction tokens feed the geometry readout during training and the flow action expert during control." loading="lazy" width="2200" height="1292"></a>
+      </figure>
+      <div class="steps">
+        <article><h3>Predict the visual subgoal</h3><p>A latent action from the vision–language backbone conditions a world decoder. It predicts the egocentric feature grid 29 frames ahead.</p></article>
+        <article><h3>Ground the interaction tokens</h3><p>Eight learned queries read the current and predicted grids. Future object pose, articulation, and offsets to each hand supervise the resulting tokens.</p></article>
+        <article><h3>Generate coordinated actions</h3><p>The flow action expert attends to the interaction tokens alongside language and dense visual features to produce 30 actions for both arms and hands.</p></article>
+      </div>
+    </section>
+
+    <section class="results section" id="results">
+      <div class="wrap">
+        <div class="section-intro"><h2>Results</h2><p>Average task success across three evaluation settings. Each percentage uses the success criterion of its simulator.</p></div>
+        <div class="metrics">
+          <article><h3>DexJoCo · Single-task</h3><p class="stat">42.7<span>%</span></p><p>Five policies, one per bimanual task. Eight seeds and 50 rollouts per seed.</p></article>
+          <article><h3>DexJoCo · Multi-task</h3><p class="stat">37.6<span>%</span></p><p>One policy across five tasks. Three seeds and 50 rollouts per task and seed.</p></article>
+          <article><h3>DexArena · Stage-level</h3><p class="stat">63.3<span>%</span></p><p>Thirty Sharpa-hand stages. One policy and 50 evaluation episodes per stage.</p></article>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="DexJoCo per-task results">
+          <table>
+            <caption>DexJoCo single-task success on <code>rand-obj</code> <small>Mean ± standard deviation (%)</small></caption>
+            <thead><tr><th scope="col">Task</th><th scope="col">GR00T-N1.5</th><th scope="col">π₀.₅</th><th scope="col">LaWAM</th><th scope="col">DexLaWAM</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Hanoi</th><td>0.7 ± 1.2</td><td>15.3 ± 3.1</td><td>30.5 ± 6.7</td><td>38.3 ± 8.4</td></tr>
+              <tr><th scope="row">Microwave cook</th><td>50.7 ± 4.6</td><td>70.0 ± 3.5</td><td>64.8 ± 5.3</td><td>82.0 ± 4.9</td></tr>
+              <tr><th scope="row">Photograph</th><td>40.7 ± 7.0</td><td>56.7 ± 5.0</td><td>55.0 ± 7.9</td><td>70.3 ± 6.7</td></tr>
+              <tr><th scope="row">Assembly</th><td>0.7 ± 1.2</td><td>5.3 ± 1.2</td><td>8.0 ± 3.2</td><td>7.5 ± 2.3</td></tr>
+              <tr><th scope="row">Unlock iPad</th><td>12.7 ± 11.0</td><td>12.0 ± 3.5</td><td>13.8 ± 4.3</td><td>15.3 ± 5.3</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Task average</th><td>21.1</td><td>31.9</td><td>34.4</td><td>42.7</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>DexLaWAM</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
